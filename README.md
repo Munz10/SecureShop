@@ -25,7 +25,6 @@ SecureShop/  (repository root)
 │   ├── ssal_model.ipynb     # Training notebook (Google Colab)
 │   └── ssal_model.py        # Script export of the notebook
 ├── modAL/                   # Vendored copy of the modAL active-learning library (MIT)
-├── DOCS/                    # Thesis, research papers, presentation, study notes
 └── .github/workflows/       # CodeQL security scan on push to main
 ```
 
@@ -80,7 +79,7 @@ Upload an `.mp4` → sequences → `model.predict` → each frame gets a **Norma
 
 **Test accuracy ≈ 77% · Validation accuracy ≈ 81% · AUC-ROC ≈ 0.82**
 
-The documentation reports that semi-supervised learning raised AUC from 0.80 (supervised only) to 0.82, and that active learning raised validation accuracy from 80.6% to 83.1%. See `DOCS/Thesis.docx` and the papers in `DOCS/Papers/` for the full evaluation.
+The original training run showed that semi-supervised learning raised AUC from 0.80 (supervised only) to 0.82, and that active learning raised validation accuracy from 80.6% to 83.1%.
 
 ---
 
@@ -133,12 +132,6 @@ Open `Model/ssal_model.ipynb` in Google Colab, point `data_dir` at your dataset 
 
 ## Tech stack
 TensorFlow/Keras · OpenCV · NumPy · scikit-learn · modAL · Streamlit · ffmpeg · smtplib · GitHub Actions (CodeQL)
-
-## Documentation
-- `DOCS/Thesis.docx`: full project report
-- `DOCS/Papers/`: research paper drafts (*Semi-Supervised Active Learning-Based Shoplifting Detection Using CNN-LSTM*)
-- `DOCS/Final Presentation.pptx`: presentation slides
-- `DOCS/Tech_Study_Guide.md`, `DOCS/Interview_Prep.md`: technical notes and Q&A
 
 ## Acknowledgements
 - [modAL](https://github.com/modAL-python/modAL) (MIT License), vendored under `modAL/`
