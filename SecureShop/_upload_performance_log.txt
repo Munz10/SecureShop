@@ -1,0 +1,257 @@
+INFO:root:CPU Usage: 13.6%
+INFO:root:Memory Usage: 82.5%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.1%
+INFO:root:Processing Time: 0 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.1%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.8%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 5.096283197402954 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.9%
+INFO:root:CPU Usage: 7.0%
+INFO:root:Memory Usage: 86.0%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 86.5%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 85.5%
+INFO:root:CPU Usage: 22.1%
+INFO:root:Memory Usage: 80.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 79.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 79.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 72.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 72.7%
+INFO:root:Processing Time: 0 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 72.4%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 73.5%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 8.179701805114746 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 73.5%
+INFO:root:CPU Usage: 14.3%
+INFO:root:Memory Usage: 82.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.4%
+INFO:root:Processing Time: 0 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.9%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 85.5%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 85.5%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 6.442046165466309 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 85.9%
+INFO:root:CPU Usage: 32.7%
+INFO:root:Memory Usage: 76.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.9%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.4%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.4%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.7%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 6.928582429885864 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.7%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 77.0%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 23.927189111709595 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 77.0%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 77.0%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 60.16014266014099 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 77.0%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 79.7%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 77.20614051818848 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 79.7%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 86.1%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 86.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 86.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 86.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 86.4%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 86.7%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 85.0%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.6%
+INFO:root:CPU Usage: 100.0%
+INFO:root:Memory Usage: 85.0%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 85.0%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.8%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.7%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.7%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 84.7%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 85.7%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 75.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 75.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 75.9%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.0%
+INFO:root:Processing Time: 0 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.5%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 9.768908500671387 seconds
+INFO:root:CPU Usage: 100.0%
+INFO:root:Memory Usage: 76.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.5%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 78.5%
+INFO:root:CPU Usage: 6.7%
+INFO:root:Memory Usage: 78.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 77.0%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 81.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 81.1%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 81.4%
+INFO:root:Processing Time: 0 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 81.5%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 82.3%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 6.522624731063843 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 82.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 83.5%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 83.7%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 83.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 79.9%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 79.8%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 79.8%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 79.9%
+INFO:root:Processing Time: 0 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 80.1%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 80.2%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 6.129607439041138 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 80.3%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 80.9%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 80.9%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 83.2%
+INFO:root:CPU Usage: 5.6%
+INFO:root:Memory Usage: 80.8%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 75.6%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.5%
+INFO:root:Processing Time: 0 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 76.8%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 77.7%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 8.371145963668823 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 77.8%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 78.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 78.1%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 68.6%
+INFO:root:CPU Usage: 25.9%
+INFO:root:Memory Usage: 69.0%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 71.0%
+INFO:root:Processing Time: 0 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 70.8%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 71.9%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 71.9%
+INFO:root:Processing Time: 0 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 72.2%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 72.4%
+INFO:root:Processing Time: 0 seconds
+INFO:root:Latency : 5.7186901569366455 seconds
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 72.4%
+INFO:root:CPU Usage: 0.0%
+INFO:root:Memory Usage: 72.7%

@@ -27,7 +27,8 @@ drive.mount('/content/drive')
 
 """3. Define Data Paths:"""
 
-data_dir = '/content/drive/MyDrive/FYP - Munz/Dataset'
+DRIVE_ROOT = '/content/drive/MyDrive/SecureShop'  # Google Drive folder that holds Dataset/ and Model/
+data_dir = DRIVE_ROOT + '/Dataset'
 normal_videos_dir = os.path.join(data_dir, 'Normal')
 shoplifting_videos_dir = os.path.join(data_dir, 'Shoplifting')
 
@@ -46,7 +47,9 @@ def get_video_paths(directory, labeled=True):
                 video_counter +=1
                 if (labeled == True and video_counter <= len(files)//2 ) or (labeled == False and video_counter > len(files)//2 ) :
                   video_path = os.path.join(root, file)
-                  label = 1 if "Shoplifting" in os.path.basename(root) else 0 if labeled else -1
+                  # Always keep the true label. For the "unlabeled" pool it is hidden from
+                  # training and only revealed to the active-learning oracle when queried.
+                  label = 1 if "Shoplifting" in os.path.basename(root) else 0
                   video_paths_labels.append((video_path, label))
     return video_paths_labels
 
@@ -67,11 +70,13 @@ shoplifting_train, shoplifting_val = train_test_split(shoplifting_train, test_si
 import cv2
 import numpy as np
 
-def load_and_preprocess_videos(video_paths_labels):
+def load_and_preprocess_videos(video_paths_labels, augment=False):
     """Loads videos, extracts and preprocesses frames, and combines them into sequences.
 
     Args:
         video_paths_labels (list): List of tuples containing paths to video files and corresponding labels.
+        augment (bool): Add horizontally flipped copies of every second video. Use ONLY for the
+            training set, otherwise validation/test contain near-duplicates and scores are inflated.
 
     Returns:
         tuple: (video_sequences, labels)
@@ -134,8 +139,8 @@ def load_and_preprocess_videos(video_paths_labels):
             else:
               excluded = excluded + 1
 
-        # Extract sequences of length 10 from frames
-        if video_count % 2 == 0 :
+        # Flipped-frame augmentation (training data only)
+        if augment and video_count % 2 == 0 :
           for i in range(0, len(flipped_frames), seq_length):
               sequence = flipped_frames[i:i + seq_length]
               if len(sequence) == seq_length:
@@ -150,47 +155,50 @@ def load_and_preprocess_videos(video_paths_labels):
     return np.array(video_sequences), np.array(video_labels)
 
 # Combine and load data
-X_train_labeled, y_train_labeled = load_and_preprocess_videos(normal_train + shoplifting_train)
+X_train_labeled, y_train_labeled = load_and_preprocess_videos(normal_train + shoplifting_train, augment=True)
 
 X_val, y_val = load_and_preprocess_videos(normal_val + shoplifting_val)
 
 X_test_labeled, y_test_labeled = load_and_preprocess_videos(normal_test + shoplifting_test)
 
-unlabeled_videos1, _ = load_and_preprocess_videos(unlabeled_1)
+# The second return values are the hidden ground-truth labels of the unlabeled pool,
+# used only as the oracle in the active-learning step.
+unlabeled_videos1, y_unlabeled1 = load_and_preprocess_videos(unlabeled_1)
 
-unlabeled_videos2, __ = load_and_preprocess_videos(unlabeled_2)
+unlabeled_videos2, y_unlabeled2 = load_and_preprocess_videos(unlabeled_2)
 
-save_path = '/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/' # Replace with your desired path
+save_path = DRIVE_ROOT + '/Dataset/Video_Sequences/' # Replace with your desired path
 
 np.save(save_path + 'X_train_labeled_x_5.npy', X_train_labeled)
 np.save(save_path + 'y_train_labeled_x_5.npy', y_train_labeled)
 
-X_train_labeled = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/X_train_labeled_x_5.npy')
-y_train_labeled = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/y_train_labeled_x_5.npy')
+X_train_labeled = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/X_train_labeled_x_5.npy')
+y_train_labeled = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/y_train_labeled_x_5.npy')
 
 np.save(save_path + 'X_val_x_5.npy', X_val)
 np.save(save_path + 'y_val_x_5.npy', y_val)
 
-X_val = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/X_val_x_5.npy')
-y_val = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/y_val_x_5.npy')
+X_val = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/X_val_x_5.npy')
+y_val = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/y_val_x_5.npy')
 
 np.save(save_path + 'X_test_labeled_x_5.npy', X_test_labeled)
 np.save(save_path + 'y_test_labeled_x_5.npy', y_test_labeled)
 
-X_test_labeled = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/X_test_labeled_x_5.npy')
-y_test_labeled = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/y_test_labeled_x_5.npy')
+X_test_labeled = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/X_test_labeled_x_5.npy')
+y_test_labeled = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/y_test_labeled_x_5.npy')
 
 np.save(save_path + 'unlabeled_videos1_x_5.npy', unlabeled_videos1 )
-np.save(save_path + 'a_x_5.npy', _ )
+# New file names: the old a_x_5.npy / aa_x_5.npy hold -1 placeholders, not true labels
+np.save(save_path + 'y_unlabeled1_x_5.npy', y_unlabeled1 )
 
-unlabeled_videos1 = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/unlabeled_videos1_x_5.npy')
-_ = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/a_x_5.npy')
+unlabeled_videos1 = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/unlabeled_videos1_x_5.npy')
+y_unlabeled1 = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/y_unlabeled1_x_5.npy')
 
 np.save(save_path + 'unlabeled_videos2_x_5.npy', unlabeled_videos2 )
-np.save(save_path + 'aa_x_5.npy', __ )
+np.save(save_path + 'y_unlabeled2_x_5.npy', y_unlabeled2 )
 
-unlabeled_videos2 = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/unlabeled_videos2_x_5.npy')
-__ = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/aa_x_5.npy')
+unlabeled_videos2 = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/unlabeled_videos2_x_5.npy')
+y_unlabeled2 = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/y_unlabeled2_x_5.npy')
 
 """## 5. Combine and Split Data:"""
 
@@ -202,7 +210,11 @@ X_unlabeled = np.concatenate((unlabeled_videos1, unlabeled_videos2))
 
 np.save(save_path + 'X_unlabeled_5.npy', X_unlabeled)
 
-X_unlabeled = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/X_unlabeled_5.npy')
+X_unlabeled = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/X_unlabeled_5.npy')
+
+# Hidden true labels for X_unlabeled (same order as the concatenation above)
+y_unlabeled_oracle = np.concatenate((y_unlabeled1, y_unlabeled2)).astype(int)
+assert len(y_unlabeled_oracle) == len(X_unlabeled)
 
 # Combine labeled and unlabeled data
 X_train_combined = np.concatenate((X_train_labeled, X_unlabeled))
@@ -211,8 +223,8 @@ y_train_combined = np.concatenate((y_train_labeled, -1 * np.ones(len(X_unlabeled
 np.save(save_path + 'X_train_combined_5.npy', X_train_combined)
 np.save(save_path + 'y_train_combined_5.npy', y_train_combined)
 
-X_train_combined = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/X_train_combined_5.npy')
-y_train_combined = np.load('/content/drive/MyDrive/FYP - Munz/Dataset/Video_Sequences/y_train_combined_5.npy')
+X_train_combined = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/X_train_combined_5.npy')
+y_train_combined = np.load(DRIVE_ROOT + '/Dataset/Video_Sequences/y_train_combined_5.npy')
 
 print(len(normal_train), len(normal_val), len(normal_test), '\n' )
 print(len(shoplifting_train), len(shoplifting_val), len(shoplifting_test), '\n')
@@ -242,21 +254,21 @@ def load_video_paths(directory, labeled=True, Catergory = ''):
                   video_paths_labels.append((video_path, label))
     return video_paths_labels
 
-normal_train = load_video_paths('/content/drive/MyDrive/FYP - Munz/Dataset/Test123/normal_train',True, 'Normal')
+normal_train = load_video_paths(DRIVE_ROOT + '/Dataset/Test123/normal_train',True, 'Normal')
 
-normal_val = load_video_paths('/content/drive/MyDrive/FYP - Munz/Dataset/Test123/normal_val',True, 'Normal')
+normal_val = load_video_paths(DRIVE_ROOT + '/Dataset/Test123/normal_val',True, 'Normal')
 
-normal_test = load_video_paths('/content/drive/MyDrive/FYP - Munz/Dataset/Test123/normal_test',True, 'Normal')
+normal_test = load_video_paths(DRIVE_ROOT + '/Dataset/Test123/normal_test',True, 'Normal')
 
-shoplifting_train = load_video_paths('/content/drive/MyDrive/FYP - Munz/Dataset/Test123/shoplifting_train',True, 'Shoplifting')
+shoplifting_train = load_video_paths(DRIVE_ROOT + '/Dataset/Test123/shoplifting_train',True, 'Shoplifting')
 
-shoplifting_val = load_video_paths('/content/drive/MyDrive/FYP - Munz/Dataset/Test123/shoplifting_val',True, 'Shoplifting')
+shoplifting_val = load_video_paths(DRIVE_ROOT + '/Dataset/Test123/shoplifting_val',True, 'Shoplifting')
 
-shoplifting_test = load_video_paths('/content/drive/MyDrive/FYP - Munz/Dataset/Test123/shoplifting_test',True, 'Shoplifting')
+shoplifting_test = load_video_paths(DRIVE_ROOT + '/Dataset/Test123/shoplifting_test',True, 'Shoplifting')
 
-unlabeled_1 = load_video_paths('/content/drive/MyDrive/FYP - Munz/Dataset/Test123/unlabeled_1', False)
+unlabeled_1 = load_video_paths(DRIVE_ROOT + '/Dataset/Test123/unlabeled_1', False)
 
-unlabeled_2 = load_video_paths('/content/drive/MyDrive/FYP - Munz/Dataset/Test123/unlabeled_2', False)
+unlabeled_2 = load_video_paths(DRIVE_ROOT + '/Dataset/Test123/unlabeled_2', False)
 
 """### Save Explicit split data in seperate folders"""
 
@@ -275,21 +287,21 @@ def copy_path(set_name, destination_dir):
     # Copy the file
     shutil.copyfile(video_path, dest_file)
 
-copy_path(normal_train, '/content/drive/MyDrive/FYP - Munz/Dataset/Test123/normal_train_f')
+copy_path(normal_train, DRIVE_ROOT + '/Dataset/Test123/normal_train_f')
 
-copy_path(normal_val, '/content/drive/MyDrive/FYP - Munz/Dataset/Test123/normal_val_f')
+copy_path(normal_val, DRIVE_ROOT + '/Dataset/Test123/normal_val_f')
 
-copy_path(normal_test, '/content/drive/MyDrive/FYP - Munz/Dataset/Test123/normal_test_f')
+copy_path(normal_test, DRIVE_ROOT + '/Dataset/Test123/normal_test_f')
 
-copy_path(shoplifting_train, '/content/drive/MyDrive/FYP - Munz/Dataset/Test123/shoplifting_train_f')
+copy_path(shoplifting_train, DRIVE_ROOT + '/Dataset/Test123/shoplifting_train_f')
 
-copy_path(shoplifting_val, '/content/drive/MyDrive/FYP - Munz/Dataset/Test123/shoplifting_val_f')
+copy_path(shoplifting_val, DRIVE_ROOT + '/Dataset/Test123/shoplifting_val_f')
 
-copy_path(shoplifting_test, '/content/drive/MyDrive/FYP - Munz/Dataset/Test123/shoplifting_test_f')
+copy_path(shoplifting_test, DRIVE_ROOT + '/Dataset/Test123/shoplifting_test_f')
 
-copy_path(unlabeled_1, '/content/drive/MyDrive/FYP - Munz/Dataset/Test123/unlabeled_1_f')
+copy_path(unlabeled_1, DRIVE_ROOT + '/Dataset/Test123/unlabeled_1_f')
 
-copy_path(unlabeled_2, '/content/drive/MyDrive/FYP - Munz/Dataset/Test123/unlabeled_2_f')
+copy_path(unlabeled_2, DRIVE_ROOT + '/Dataset/Test123/unlabeled_2_f')
 
 """# Model Building
 
@@ -313,7 +325,7 @@ model = Sequential([
 """7. Compile the Model:"""
 
 optimizer = tf.keras.optimizers.Adam(learning_rate=0.0005)
-model.compile(loss=binary_crossentropy, optimizer='adam', metrics=['accuracy'])
+model.compile(loss=binary_crossentropy, optimizer=optimizer, metrics=['accuracy'])
 
 """# Train
 
@@ -338,7 +350,8 @@ import tensorflow as tf
 import numpy as np
 import matplotlib.pyplot as plt
 
-def train_ssl_model(model, X_train_labeled, y_train_labeled, X_unlabeled, X_val, y_val, epochs=15, batch_size=32):
+def train_ssl_model(model, X_train_labeled, y_train_labeled, X_unlabeled, X_val, y_val, epochs=15,
+                    batch_size=32, confidence=0.8):
     # Initially train on the labeled data only
     print("Training on labeled data")
     model.fit(X_train_labeled, y_train_labeled, epochs=epochs, batch_size=batch_size,
@@ -348,14 +361,19 @@ def train_ssl_model(model, X_train_labeled, y_train_labeled, X_unlabeled, X_val,
     for epoch in range(epochs):
         print(f"SSL Training Epoch: {epoch+1}/{epochs}")
 
-        # Predict on unlabeled data to generate pseudo-labels
-        unlabeled_predictions = model.predict(X_unlabeled)
-        pseudo_labels = np.where(unlabeled_predictions > 0.8, 1, 0)  # Threshold can be adjusted
+        # Predict on unlabeled data and keep ONLY confident predictions in either direction.
+        # (Previously everything below 0.8 was labelled Normal, biasing the model towards Normal.)
+        probs = model.predict(X_unlabeled).ravel()
+        confident = (probs > confidence) | (probs < 1 - confidence)
+        pseudo_labels = (probs[confident] > 0.5).astype(int)
+        print(f"  pseudo-labelled {confident.sum()}/{len(probs)} sequences "
+              f"({pseudo_labels.sum()} shoplifting, {len(pseudo_labels) - pseudo_labels.sum()} normal)")
 
-        y_train_combined = np.concatenate((y_train_labeled, pseudo_labels.flatten()))
+        X_train_combined = np.concatenate((X_train_labeled, X_unlabeled[confident]))
+        y_train_combined = np.concatenate((y_train_labeled, pseudo_labels))
 
         # Train on the combined dataset
-        model.fit(X_train_combined, y_train_combined, batch_size=batch_size, epochs=1,
+        model.fit(X_train_combined, y_train_combined, batch_size=batch_size, epochs=1, shuffle=True,
                   validation_data=(X_val, y_val), callbacks=[lr_scheduler_callback])
 
     return model
@@ -364,9 +382,9 @@ def train_ssl_model(model, X_train_labeled, y_train_labeled, X_unlabeled, X_val,
 model = train_ssl_model(model, X_train_labeled, y_train_labeled, X_unlabeled, X_val, y_val,
                         epochs=10, batch_size=32)
 
-model.save('/content/drive/MyDrive/FYP - Munz/Model/ssl_model_x_5_1.h5')
+model.save(DRIVE_ROOT + '/Model/ssl_model_x_5_1.h5')
 
-model = tf.keras.models.load_model('/content/drive/MyDrive/FYP - Munz/Model/ssl_model_x_5.h5')
+model = tf.keras.models.load_model(DRIVE_ROOT + '/Model/ssl_model_x_5.h5')
 
 """## Active Learning"""
 
@@ -377,103 +395,80 @@ model = tf.keras.models.load_model('/content/drive/MyDrive/FYP - Munz/Model/ssl_
 
 !python setup.py install
 
-from scipy.stats import entropy
-import modAL
 import matplotlib.pyplot as plt
 from modAL.models import ActiveLearner
 
-def select_samples(uncertainty_buffer, current_uncertainty, k=10, method='entropy_plus'):
-    # Combine recent uncertainties from buffer
-    combined_uncertainty = np.mean(uncertainty_buffer, axis=0) + current_uncertainty
 
-    # Select based on chosen method (replace with your preferred sampling strategy)
-    if method == 'entropy_plus':
-        uncertainty_sampler = UncertaintySampling(combined_uncertainty)
-        top_uncertain_indices = uncertainty_sampler.select_samples(k=k)
-    elif method == 'kmeans':
-        kmeans_sampler = KMeansSampler(combined_uncertainty)
-        top_uncertain_indices = kmeans_sampler.select_samples(k=k)
-    elif method == 'least_confidence':
-        uncertainty_sampler = UncertaintySampling(combined_uncertainty)
-        top_uncertain_indices = uncertainty_sampler.select_samples(k=k)
+def binary_uncertainty_sampling(learner, X_pool, n_instances=10):
+    """modAL query strategy for a single-sigmoid Keras model.
 
-    return top_uncertain_indices
-
-# Define uncertainty calculation (replace with your preferred metric)
-def calculate_uncertainty(predictions):
-    most_confident_class = np.argmax(predictions, axis=1)
-    confidence = predictions[np.arange(len(predictions)), most_confident_class]
-    uncertainty = 1 - confidence
-    return uncertainty
-
-def get_labels_for_samples(sample_indices, X_unlabeled):
+    Uncertainty is highest when p is closest to 0.5. (The previous version took argmax
+    over a single output column, so it selected the most confidently *Normal* samples.)
+    Returns the indices of the n_instances most uncertain samples.
     """
-    Simulates labels for the selected samples.
+    probs = learner.estimator.predict(X_pool, verbose=0).ravel()
+    uncertainty = 1 - 2 * np.abs(probs - 0.5)
+    return np.argsort(uncertainty)[-n_instances:]
 
-    Args:
-        sample_indices: List of indices of selected samples in X_unlabeled.
-        X_unlabeled: Array of unlabeled data.
 
-    Returns:
-        List of simulated labels for the selected samples.
+def get_labels_for_samples(sample_indices, y_oracle):
+    """Oracle: reveal the ground-truth labels of the queried samples.
+
+    This simulates a human annotator using the dataset's true labels.
+    (The previous version returned random labels, which corrupted the training set.)
     """
-
-    simulated_labels = np.random.randint(0, 2, size=len(sample_indices))
-    return simulated_labels
-
-from tensorflow.keras.callbacks import EarlyStopping
+    return y_oracle[sample_indices]
 
 
-# Select samples using modAL's uncertainty sampling
-# Initialize the learner before the loop
-learner = modAL.ActiveLearner(
+# modAL learner: keeps the growing labelled set and retrains the Keras model on it in teach()
+learner = ActiveLearner(
     estimator=model,
-    X_training=X_train_labeled, y_training=y_train_labeled
+    query_strategy=binary_uncertainty_sampling,
+    X_training=X_train_labeled, y_training=y_train_labeled,
+    epochs=1, batch_size=32, verbose=0,
 )
+
+# Unlabelled pool + its hidden labels; queried samples are removed from the pool
+X_pool = X_unlabeled.copy()
+y_pool = y_unlabeled_oracle.copy()
 
 # Active learning loop
 num_iterations = 10
-uncertainty_buffer = []  # Buffer to store recent uncertainties
+n_queries_per_iteration = 10
 training_loss = []
 training_accuracy = []
-validation_loss = []  # If you have validation data
-validation_accuracy = []  # If you have validation data
+validation_loss = []
+validation_accuracy = []
 
 for iteration in range(num_iterations):
-    # Train the model on labeled data
-    history = model.fit(X_train_labeled, y_train_labeled, epochs=1, batch_size=32,
-                  validation_data=(X_val, y_val),
-                  callbacks=[EarlyStopping(patience=3)])
+    if len(X_pool) == 0:
+        print("Unlabelled pool exhausted.")
+        break
 
-    training_loss.append(history.history['loss'][0])
-    training_accuracy.append(history.history['accuracy'][0])
+    # 1. Query the most uncertain samples from the pool
+    query_idx, query_instance = learner.query(X_pool, n_instances=min(n_queries_per_iteration, len(X_pool)))
 
-    # Evaluate on validation set (if available)
-    if X_val is not None and y_val is not None:
-        val_metrics = model.evaluate(X_val, y_val, verbose=0)
-        print(f"Validation Loss: {val_metrics[0]}, Validation Accuracy: {val_metrics[1]}")
-        validation_loss.append(val_metrics[0])
-        validation_accuracy.append(val_metrics[1])
+    # 2. Ask the oracle for their labels
+    acquired_labels = get_labels_for_samples(query_idx, y_pool)
 
-    # Predict on unlabeled data
-    unlabeled_predictions = model.predict(X_unlabeled)
+    # 3. Add them to the labelled set and retrain on all labelled data
+    learner.teach(X=query_instance, y=acquired_labels,
+                  epochs=1, batch_size=32, validation_data=(X_val, y_val), verbose=1)
 
-    # Calculate uncertainty (if needed for other purposes)
-    uncertainty = calculate_uncertainty(unlabeled_predictions)
+    # 4. Remove them from the pool so they cannot be queried again
+    X_pool = np.delete(X_pool, query_idx, axis=0)
+    y_pool = np.delete(y_pool, query_idx, axis=0)
 
-    # Select most uncertain instances (top-k based on uncertainty)
-    top_uncertain_indices = np.argsort(uncertainty)[-10:]  # Get indices of 10 most uncertain
-
-    # print(X_unlabeled.shape)   # Add this line
-
-    query_idx = top_uncertain_indices
-    query_instance = X_unlabeled[top_uncertain_indices, :, :, :, :]
-
-    # Get labels (Replace with your labeling mechanism)
-    acquired_labels = get_labels_for_samples(query_idx, X_unlabeled)
-
-    # Update labeled and unlabeled data (modAL updates internally)
-    learner.teach(X=query_instance, y=acquired_labels)
+    # Track progress
+    train_metrics = model.evaluate(learner.X_training, learner.y_training, verbose=0)
+    training_loss.append(train_metrics[0])
+    training_accuracy.append(train_metrics[1])
+    val_metrics = model.evaluate(X_val, y_val, verbose=0)
+    validation_loss.append(val_metrics[0])
+    validation_accuracy.append(val_metrics[1])
+    print(f"AL iteration {iteration + 1}: labelled={len(learner.X_training)}, "
+          f"queried labels={acquired_labels.tolist()}, "
+          f"val loss={val_metrics[0]:.4f}, val acc={val_metrics[1]:.4f}")
 
 # Evaluate final model performance on the test set
 final_test_metrics = model.evaluate(X_test_labeled, y_test_labeled, verbose=0)
@@ -497,11 +492,11 @@ plt.show()
 
 """10. Save Model:"""
 
-model.save('/content/drive/MyDrive/FYP - Munz/Model/ssal_model_x_5_1.h5')
+model.save(DRIVE_ROOT + '/Model/ssal_model_x_5_1.h5')
 
 """11. Load the Trained Model:"""
 
-model = tf.keras.models.load_model('/content/drive/MyDrive/FYP - Munz/Model/ssal_model_x_5_1.h5')
+model = tf.keras.models.load_model(DRIVE_ROOT + '/Model/ssal_model_x_5_1.h5')
 
 """# Evaluate
 
@@ -637,7 +632,7 @@ def preprocess_video(video_paths):
     return video_sequences
 
 
-video_path = '/content/drive/MyDrive/FYP - Munz/Dataset/Test/shoplift_test_video.mp4'
+video_path = DRIVE_ROOT + '/Dataset/Test/shoplift_test_video.mp4'
 test_video_sequences = preprocess_video(video_path)
 
 print(type(test_video_sequences))
@@ -728,7 +723,7 @@ def preprocess_video(video_paths):
     return video_sequences
 
 
-video_path = '/content/drive/MyDrive/FYP - Munz/Dataset/Test/normal_test_video.mp4'
+video_path = DRIVE_ROOT + '/Dataset/Test/normal_test_video.mp4'
 test_video_sequences = preprocess_video(video_path)
 
 #SSAL
