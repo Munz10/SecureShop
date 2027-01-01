@@ -83,7 +83,7 @@ Upload an `.mp4` → sequences → `model.predict` → each frame gets a **Norma
 ## Getting started
 
 ### Prerequisites
-- Python **3.9** (TensorFlow 2.7 does not support newer versions)
+- Python **3.9** (tested version; TensorFlow 2.15 supports 3.9 to 3.11)
 - [**ffmpeg**](https://ffmpeg.org/download.html) on your `PATH` (used to re-encode the annotated video to H.264)
 - The trained model file `ssal_model_x_5_1.h5`, which is not in the repo because of its size
 
