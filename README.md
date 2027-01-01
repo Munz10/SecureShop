@@ -79,8 +79,6 @@ Upload an `.mp4` → sequences → `model.predict` → each frame gets a **Norma
 
 **Test accuracy ≈ 77% · Validation accuracy ≈ 81% · AUC-ROC ≈ 0.82**
 
-The original training run showed that semi-supervised learning raised AUC from 0.80 (supervised only) to 0.82, and that active learning raised validation accuracy from 80.6% to 83.1%.
-
 ---
 
 ## Getting started
