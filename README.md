@@ -83,7 +83,7 @@ Upload an `.mp4` → sequences → `model.predict` → each frame gets a **Norma
 ## Getting started
 
 ### Prerequisites
-- Python **3.9** (tested version; TensorFlow 2.15 supports 3.9 to 3.11)
+- Python **3.11** (tested version; Streamlit 1.69 and Pillow 13 need 3.11 or newer)
 - [**ffmpeg**](https://ffmpeg.org/download.html) on your `PATH` (used to re-encode the annotated video to H.264)
 - The trained model file `ssal_model_x_5_1.h5`, which is not in the repo because of its size
 
