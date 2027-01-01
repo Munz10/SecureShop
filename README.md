@@ -24,8 +24,7 @@ SecureShop/  (repository root)
 ├── Model/
 │   ├── ssal_model.ipynb     # Training notebook (Google Colab)
 │   └── ssal_model.py        # Script export of the notebook
-├── modAL/                   # Vendored copy of the modAL active-learning library (MIT)
-└── .github/workflows/       # CodeQL security scan on push to main
+└── modAL/                   # Vendored copy of the modAL active-learning library (MIT)
 ```
 
 ---
